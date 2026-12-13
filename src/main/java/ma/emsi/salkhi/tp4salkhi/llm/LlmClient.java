@@ -3,10 +3,9 @@ package ma.emsi.salkhi.tp4salkhi.llm;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.memory.ChatMemory;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
-import dev.langchain4j.model.chat.ChatModel;
-import dev.langchain4j.model.google.genai.GoogleGenAiChatModel;
 import dev.langchain4j.service.AiServices;
 import jakarta.enterprise.context.Dependent;
+import jakarta.inject.Inject;
 
 import java.io.Serializable;
 
@@ -17,16 +16,13 @@ public class LlmClient implements Serializable {
     private Assistant assistant;
     private ChatMemory chatMemory;
 
-    public LlmClient() {
-        String cle = System.getenv("GEMINI_KEY");
-        ChatModel model = GoogleGenAiChatModel.builder()
-                .apiKey(cle)
-                .modelName("gemini-3.5-flash-lite")
-                .build();
+    @Inject
+    public LlmClient(ServiceRag serviceRag) {
         this.chatMemory = MessageWindowChatMemory.withMaxMessages(20);
         this.assistant = AiServices.builder(Assistant.class)
-                .chatModel(model)
+                .chatModel(serviceRag.getModel())
                 .chatMemory(chatMemory)
+                .retrievalAugmentor(serviceRag.getAugmentor())
                 .build();
     }
 

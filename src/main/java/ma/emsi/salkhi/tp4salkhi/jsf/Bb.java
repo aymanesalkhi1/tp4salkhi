@@ -151,6 +151,14 @@ public class Bb implements Serializable {
         if (this.listeRolesSysteme == null) {
             this.listeRolesSysteme = new ArrayList<>();
             String role = """
+                    Tu es un assistant pédagogique.
+                    Tu réponds à partir des extraits de cours qui te sont fournis.
+                    Deux cours sont disponibles : le fine-tuning et le RAG, et JSF.
+                    Réponds en français, de façon courte.
+                    """;
+            this.listeRolesSysteme.add(new SelectItem(role, "Assistant des cours"));
+
+            role = """
                     You are a helpful assistant. You help the user to find the information they need.
                     If the user type a question, you answer it.
                     """;
